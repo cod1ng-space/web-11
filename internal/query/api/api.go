@@ -36,8 +36,8 @@ func NewServer(ip string, port int, maxSize int, uc Usecase) *Server {
 
 	r.Use(echojwt.WithConfig(config))
 
-	api.server.GET("/query", api.GetQuery)
-	api.server.POST("/query", api.PostQuery)
+	r.GET("/query", api.GetQuery)
+	r.POST("/query", api.PostQuery)
 
 	api.address = fmt.Sprintf("%s:%d", ip, port)
 
